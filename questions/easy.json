@@ -1,1 +1,62 @@
-
+[
+  {
+    "id": "pol_e_001",
+    "category": "Polity & Governance",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "What is the capital of India?",
+    "options": ["New Delhi", "Mumbai", "Kolkata", "Chennai"],
+    "correctAnswer": "New Delhi",
+    "explanation": "New Delhi is the national capital; Mumbai is the financial capital.",
+    "source": "Standard GK",
+    "verified": true
+  },
+  {
+    "id": "spo_e_002",
+    "category": "Sports",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "How many players are on a cricket team on the field?",
+    "options": ["10", "11", "12", "9"],
+    "correctAnswer": "11",
+    "explanation": "A standard cricket side has 11 players on the field.",
+    "source": "MCC / ICC basic rules",
+    "verified": true
+  },
+  {
+    "id": "cul_e_003",
+    "category": "Culture & Heritage",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "Which festival is known as the Festival of Lights?",
+    "options": ["Holi", "Diwali", "Eid", "Onam"],
+    "correctAnswer": "Diwali",
+    "explanation": "Diwali (Deepavali) is celebrated with lamps, lights and fireworks.",
+    "source": "Standard GK",
+    "verified": true
+  },
+  {
+    "id": "int_e_004",
+    "category": "International",
+    "scope": "international",
+    "difficulty": "easy",
+    "question": "What is the capital of France?",
+    "options": ["Paris", "Rome", "Madrid", "Berlin"],
+    "correctAnswer": "Paris",
+    "explanation": "Paris is the capital and largest city of France.",
+    "source": "Standard world GK",
+    "verified": true
+  },
+  {
+    "id": "geo_e_005",
+    "category": "Geography",
+    "scope": "international",
+    "difficulty": "easy",
+    "question": "Which ocean is the largest on Earth?",
+    "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
+    "correctAnswer": "Pacific",
+    "explanation": "The Pacific is both the largest and the deepest ocean on Earth.",
+    "source": "NOAA / standard geography",
+    "verified": true
+  }
+]
