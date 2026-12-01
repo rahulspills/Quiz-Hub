@@ -58,5 +58,65 @@
     "explanation": "The Pacific is both the largest and the deepest ocean on Earth.",
     "source": "NOAA / standard geography",
     "verified": true
+  },
+  {
+    "id": "geo_e_006",
+    "category": "Geography",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "What is the national flower of India?",
+    "options": ["Rose", "Lotus", "Sunflower", "Marigold"],
+    "correctAnswer": "Lotus",
+    "explanation": "The lotus is India's national flower; the peacock is the national bird and the tiger is the national animal.",
+    "source": "Standard Indian GK",
+    "verified": true
+  },
+  {
+    "id": "pol_e_007",
+    "category": "Polity & Governance",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "Which colour is the top band of the Indian national flag?",
+    "options": ["Saffron", "White", "Green", "Blue"],
+    "correctAnswer": "Saffron",
+    "explanation": "Saffron is on top, white is in the middle with the Ashoka Chakra, and green is at the bottom.",
+    "source": "Standard Indian GK",
+    "verified": true
+  },
+  {
+    "id": "sci_e_008",
+    "category": "Science & Technology",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "Which Indian space agency launches Chandrayaan missions?",
+    "options": ["ISRO", "NASA", "ESA", "DRDO"],
+    "correctAnswer": "ISRO",
+    "explanation": "ISRO stands for Indian Space Research Organisation; NASA is the United States space agency.",
+    "source": "ISRO official site",
+    "verified": true
+  },
+  {
+    "id": "cul_e_009",
+    "category": "Culture & Heritage",
+    "scope": "india",
+    "difficulty": "easy",
+    "question": "Which Indian festival is known as the Festival of Colours?",
+    "options": ["Holi", "Diwali", "Onam", "Eid"],
+    "correctAnswer": "Holi",
+    "explanation": "Holi is celebrated with coloured powders; Diwali is the Festival of Lights.",
+    "source": "Standard GK",
+    "verified": true
+  },
+  {
+    "id": "int_e_010",
+    "category": "International",
+    "scope": "international",
+    "difficulty": "easy",
+    "question": "What is the capital of Japan?",
+    "options": ["Tokyo", "Beijing", "Seoul", "Bangkok"],
+    "correctAnswer": "Tokyo",
+    "explanation": "Tokyo is the capital and largest city of Japan; Kyoto was the former capital.",
+    "source": "Standard world GK",
+    "verified": true
   }
 ]
