@@ -1,5 +1,227 @@
 <!DOCTYPE html>
-<html>
-<head><title>Quiz-Hub</title></head>
-<body><h1>Quiz-Hub</h1><p>Step 2 OK. Placeholder page.</p></body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz-Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f6f7fb;
+      color: #1f2430;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+    header { text-align: center; margin-bottom: 20px; }
+    .logo { font-size: 28px; font-weight: 800; }
+    .tag { margin: 4px 0 0; color: #5b6478; font-size: 14px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e4e7f0;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(31,36,48,.06);
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 18px; font-size: 22px; }
+    h2 {
+      margin: 18px 0 10px;
+      font-size: 15px;
+      color: #5b6478;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .choice {
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      background: #fafbff;
+      border: 2px solid #e4e7f0;
+      border-radius: 12px;
+      padding: 14px;
+      transition: .15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .choice:hover { border-color: #b9c2ff; }
+    .choice.selected {
+      border-color: #4f46e5;
+      background: #eef0ff;
+      box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+    }
+    .choice .emoji { font-size: 22px; }
+    .choice strong { font-size: 15px; }
+    .choice small { color: #5b6478; font-size: 12px; }
+    .start {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: #4f46e5;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .start:disabled { background: #b9bed2; cursor: not-allowed; }
+    .hint { margin: 10px 0 0; font-size: 13px; color: #5b6478; text-align: center; }
+    .note {
+      background: #f6f7fb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      color: #454d61;
+    }
+    .ghost {
+      margin-top: 12px;
+      padding: 10px 14px;
+      font: inherit;
+      cursor: pointer;
+      background: #fff;
+      border: 2px solid #e4e7f0;
+      border-radius: 10px;
+    }
+    code { background: #eef0ff; padding: 1px 5px; border-radius: 5px; }
+    footer { text-align: center; color: #8a92a6; font-size: 12px; margin-top: 22px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">🧠 Quiz-Hub</div>
+      <p class="tag">India-focused · target: 10 questions = 7 🇮🇳 + 3 🌍</p>
+    </header>
+
+    <section class="card" id="setupCard">
+      <h1>Choose your quiz</h1>
+
+      <h2>1. Difficulty</h2>
+      <div class="grid" id="difficulty">
+        <button type="button" class="choice" data-value="easy" aria-pressed="false">
+          <span class="emoji">😄</span>
+          <strong>Very Easy</strong>
+          <small>Easy · direct recall</small>
+        </button>
+        <button type="button" class="choice" data-value="medium" aria-pressed="false">
+          <span class="emoji">🙂</span>
+          <strong>Easy+</strong>
+          <small>Medium · one small step</small>
+        </button>
+        <button type="button" class="choice" data-value="hard" aria-pressed="false">
+          <span class="emoji">🔥</span>
+          <strong>Hard</strong>
+          <small>Genuinely hard · close options</small>
+        </button>
+      </div>
+
+      <h2>2. Answer Mode</h2>
+      <div class="grid" id="answerMode">
+        <button type="button" class="choice" data-value="instant" aria-pressed="false">
+          <span class="emoji">⚡</span>
+          <strong>Instant</strong>
+          <small>Full explanation immediately · answer locks</small>
+        </button>
+        <button type="button" class="choice" data-value="after_quiz" aria-pressed="false">
+          <span class="emoji">📝</span>
+          <strong>After Quiz</strong>
+          <small>All answers together at the end</small>
+        </button>
+      </div>
+
+      <button id="startBtn" class="start" type="button">Start Quiz →</button>
+      <p id="hint" class="hint"></p>
+    </section>
+
+    <section id="confirm" class="card hidden" aria-live="polite">
+      <h2>✅ Step 7 OK</h2>
+      <p id="confirmText"></p>
+      <p class="note">
+        The quiz engine (loading <code>questions/*.json</code> + Instant / After Quiz) comes in
+        <strong>Step 8</strong> as a labelled <strong>Preview · 5 questions</strong>.
+        Target stays 10 questions = 7 🇮🇳 + 3 🌍. No plan changed.
+      </p>
+      <button id="backBtn" class="ghost" type="button">← Change settings</button>
+    </section>
+
+    <footer>Browser-only build · GitHub → Vercel</footer>
+  </main>
+
+  <script>
+    let difficulty = "easy";
+    let answerMode = "instant";
+
+    const diffBox = document.getElementById("difficulty");
+    const modeBox = document.getElementById("answerMode");
+    const setupCard = document.getElementById("setupCard");
+    const startBtn = document.getElementById("startBtn");
+    const hint = document.getElementById("hint");
+    const confirmCard = document.getElementById("confirm");
+    const confirmText = document.getElementById("confirmText");
+    const backBtn = document.getElementById("backBtn");
+
+    function markSelected(box, value) {
+      box.querySelectorAll(".choice").forEach(function (btn) {
+        const on = btn.dataset.value === value;
+        btn.classList.toggle("selected", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function refresh() {
+      markSelected(diffBox, difficulty);
+      markSelected(modeBox, answerMode);
+      startBtn.disabled = false;
+      hint.textContent = "Default: Easy + Instant. Tap any card to change.";
+    }
+
+    diffBox.addEventListener("click", function (e) {
+      const btn = e.target.closest(".choice");
+      if (!btn) return;
+      difficulty = btn.dataset.value;
+      refresh();
+    });
+
+    modeBox.addEventListener("click", function (e) {
+      const btn = e.target.closest(".choice");
+      if (!btn) return;
+      answerMode = btn.dataset.value;
+      refresh();
+    });
+
+    const diffLabel = {
+      easy: "Easy (Very Easy)",
+      medium: "Medium (Easy+)",
+      hard: "Hard (genuinely hard)"
+    };
+    const modeLabel = {
+      instant: "⚡ Instant — full explanation immediately + answer locks",
+      after_quiz: "📝 After Quiz — editable until Submit, all answers at the end"
+    };
+
+    startBtn.addEventListener("click", function () {
+      confirmText.innerHTML =
+        "Difficulty: <strong>" + diffLabel[difficulty] + "</strong><br>" +
+        "Answer mode: <strong>" + modeLabel[answerMode] + "</strong>";
+      setupCard.classList.add("hidden");
+      confirmCard.classList.remove("hidden");
+    });
+
+    backBtn.addEventListener("click", function () {
+      confirmCard.classList.add("hidden");
+      setupCard.classList.remove("hidden");
+    });
+
+    refresh();
+  </script>
+</body>
 </html>
