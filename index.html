@@ -2,16 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Quiz-Hub</title>
   <style>
+    html { -webkit-text-size-adjust: 100%; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
       background: #f6f7fb;
       color: #1f2430;
       line-height: 1.5;
+    }
+    button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
     header { text-align: center; margin-bottom: 20px; }
@@ -42,6 +48,8 @@
       text-align: left;
       cursor: pointer;
       font: inherit;
+      font-size: 16px;
+      min-height: 56px;
       background: #fafbff;
       border: 2px solid #e4e7f0;
       border-radius: 12px;
@@ -65,41 +73,173 @@
       margin-top: 22px;
       padding: 14px;
       font: inherit;
+      font-size: 16px;
       font-weight: 700;
       color: #fff;
       background: #4f46e5;
       border: 0;
       border-radius: 12px;
       cursor: pointer;
+      min-height: 52px;
     }
     .start:disabled { background: #b9bed2; cursor: not-allowed; }
     .hint { margin: 10px 0 0; font-size: 13px; color: #5b6478; text-align: center; }
-    .note {
-      background: #f6f7fb;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 14px;
-      color: #454d61;
-    }
     .ghost {
-      margin-top: 12px;
       padding: 10px 14px;
       font: inherit;
+      font-size: 16px;
+      min-height: 48px;
       cursor: pointer;
       background: #fff;
       border: 2px solid #e4e7f0;
       border-radius: 10px;
+      margin-top: 12px;
     }
-    code { background: #eef0ff; padding: 1px 5px; border-radius: 5px; }
+    .ghost:disabled { opacity: .5; cursor: not-allowed; }
     footer { text-align: center; color: #8a92a6; font-size: 12px; margin-top: 22px; }
     .hidden { display: none !important; }
+
+    .quizTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: #5b6478;
+      background: #f6f7fb;
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+    .progress {
+      height: 8px;
+      background: #e9ecf7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+    #progressBar {
+      height: 100%;
+      width: 0;
+      background: #4f46e5;
+      border-radius: 999px;
+      transition: width .2s ease;
+    }
+    .mix { font-size: 13px; color: #5b6478; margin: 0 0 10px; }
+    #qText { margin: 10px 0 6px; font-size: 21px; }
+    .options { display: grid; gap: 10px; margin-top: 14px; }
+    .opt {
+      width: 100%;
+      text-align: left;
+      min-height: 56px;
+      padding: 14px 12px;
+      font: inherit;
+      font-size: 16px;
+      background: #fafbff;
+      border: 2px solid #e4e7f0;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .opt .letter {
+      flex: 0 0 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #eef0ff;
+      font-weight: 700;
+    }
+    .opt.selected { border-color: #4f46e5; background: #eef0ff; }
+    .opt.correct { border-color: #15803d; background: #ecfdf3; }
+    .opt.wrong { border-color: #b91c1c; background: #fef2f2; }
+    .opt:disabled { cursor: default; opacity: 1; }
+    .feedback {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid;
+    }
+    .feedback.ok { background: #ecfdf3; border-color: #a7f3d0; }
+    .feedback.no { background: #fef2f2; border-color: #fecaca; }
+    .feedback .big { font-weight: 800; margin-bottom: 4px; }
+    .feedback .line { margin: 4px 0; font-size: 14px; }
+    .warn {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      font-size: 14px;
+    }
+    .warn .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .warn .ghost { margin-top: 0; }
+    .nav { display: flex; gap: 10px; margin-top: 18px; }
+    .nav button { margin-top: 0; }
+    .nav .start { width: auto; flex: 1; }
+    .nav .ghost { flex: 0 0 auto; min-width: 104px; }
+
+    .score { font-size: 34px; font-weight: 800; margin: 6px 0 2px; }
+    .scoreSub { color: #5b6478; font-size: 14px; margin: 0 0 10px; }
+    .resultMeta { font-size: 14px; color: #454d61; }
+    .review { margin-top: 16px; display: grid; gap: 12px; }
+    .reviewItem {
+      border: 1px solid #e4e7f0;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafbff;
+    }
+    .reviewItem.ok { border-left: 5px solid #15803d; }
+    .reviewItem.no { border-left: 5px solid #b91c1c; }
+    .reviewItem .q { font-weight: 700; margin-bottom: 6px; }
+    .reviewItem .line { font-size: 14px; margin: 3px 0; }
+    .reviewItem .exp { margin-top: 8px; font-size: 14px; color: #454d61; }
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+    .actions .start, .actions .ghost { margin-top: 0; width: 100%; }
+
+    @media (max-width: 520px) {
+      .wrap {
+        padding: 16px 12px 32px;
+        padding-bottom: max(32px, env(safe-area-inset-bottom));
+      }
+      .logo { font-size: 24px; }
+      .card { padding: 16px; border-radius: 14px; }
+      h1 { font-size: 20px; }
+      #qText { font-size: 19px; }
+      .grid { grid-template-columns: 1fr; }
+      .choice { min-height: 56px; }
+      .opt { min-height: 56px; }
+      .start { padding: 15px; }
+      .actions { grid-template-columns: 1fr; }
+      .badge { font-size: 11px; }
+    }
+    @media (max-width: 360px) {
+      .nav { flex-direction: column-reverse; }
+      .nav .ghost { width: 100%; min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header>
       <div class="logo">🧠 Quiz-Hub</div>
-      <p class="tag">India-focused · target: 10 questions = 7 🇮🇳 + 3 🌍</p>
+      <p class="tag">India-focused · mobile-friendly ✅ · target: 10 questions = 7 🇮🇳 + 3 🌍</p>
     </header>
 
     <section class="card" id="setupCard">
@@ -142,61 +282,78 @@
       <p id="hint" class="hint"></p>
     </section>
 
-    <section id="confirm" class="card hidden" aria-live="polite">
-      <h2>✅ Step 7 OK</h2>
-      <p id="confirmText"></p>
-      <p class="note">
-        The quiz engine (loading <code>questions/*.json</code> + Instant / After Quiz) comes in
-        <strong>Step 8</strong> as a labelled <strong>Preview · 5 questions</strong>.
-        Target stays 10 questions = 7 🇮🇳 + 3 🌍. No plan changed.
-      </p>
-      <button id="backBtn" class="ghost" type="button">← Change settings</button>
+    <section class="card hidden" id="quizCard" aria-live="polite">
+      <div class="quizTop">
+        <div id="quizMeta"></div>
+        <span id="modeBadge" class="badge"></span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="mixLine" class="mix"></p>
+
+      <h1 id="qText"></h1>
+      <span id="scopeBadge" class="badge"></span>
+      <div id="options" class="options"></div>
+
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+      <div id="warn" class="warn hidden" aria-live="polite"></div>
+
+      <div class="nav">
+        <button id="prevBtn" class="ghost" type="button">← Previous</button>
+        <button id="nextBtn" class="start" type="button">Next →</button>
+        <button id="submitBtn" class="start hidden" type="button">Submit Quiz</button>
+      </div>
+      <p id="quizHint" class="hint"></p>
     </section>
 
-    <footer>Browser-only build · GitHub → Vercel</footer>
+    <section class="card hidden" id="resultCard" aria-live="polite">
+      <h2>🎯 Result</h2>
+      <div id="scoreEl" class="score"></div>
+      <p id="scoreSub" class="scoreSub"></p>
+      <div id="resultMeta" class="resultMeta"></div>
+      <div id="review" class="review"></div>
+      <div class="actions">
+        <button id="retryBtn" class="start" type="button">Retry same</button>
+        <button id="changeModeBtn" class="ghost" type="button">Change mode</button>
+        <button id="changeLevelBtn" class="ghost" type="button">Change level</button>
+      </div>
+    </section>
+
+    <footer>Browser-only build · GitHub → Vercel · mobile-ready</footer>
   </main>
 
   <script>
     let difficulty = "easy";
     let answerMode = "instant";
+    let session = null;
 
-    const diffBox = document.getElementById("difficulty");
-    const modeBox = document.getElementById("answerMode");
-    const setupCard = document.getElementById("setupCard");
-    const startBtn = document.getElementById("startBtn");
-    const hint = document.getElementById("hint");
-    const confirmCard = document.getElementById("confirm");
-    const confirmText = document.getElementById("confirmText");
-    const backBtn = document.getElementById("backBtn");
-
-    function markSelected(box, value) {
-      box.querySelectorAll(".choice").forEach(function (btn) {
-        const on = btn.dataset.value === value;
-        btn.classList.toggle("selected", on);
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    }
-
-    function refresh() {
-      markSelected(diffBox, difficulty);
-      markSelected(modeBox, answerMode);
-      startBtn.disabled = false;
-      hint.textContent = "Default: Easy + Instant. Tap any card to change.";
-    }
-
-    diffBox.addEventListener("click", function (e) {
-      const btn = e.target.closest(".choice");
-      if (!btn) return;
-      difficulty = btn.dataset.value;
-      refresh();
-    });
-
-    modeBox.addEventListener("click", function (e) {
-      const btn = e.target.closest(".choice");
-      if (!btn) return;
-      answerMode = btn.dataset.value;
-      refresh();
-    });
+    const el = function (id) { return document.getElementById(id); };
+    const setupCard = el("setupCard");
+    const quizCard = el("quizCard");
+    const resultCard = el("resultCard");
+    const diffBox = el("difficulty");
+    const modeBox = el("answerMode");
+    const startBtn = el("startBtn");
+    const hint = el("hint");
+    const quizMeta = el("quizMeta");
+    const modeBadge = el("modeBadge");
+    const progressBar = el("progressBar");
+    const mixLine = el("mixLine");
+    const qText = el("qText");
+    const scopeBadge = el("scopeBadge");
+    const optionsBox = el("options");
+    const feedback = el("feedback");
+    const warn = el("warn");
+    const prevBtn = el("prevBtn");
+    const nextBtn = el("nextBtn");
+    const submitBtn = el("submitBtn");
+    const quizHint = el("quizHint");
+    const scoreEl = el("scoreEl");
+    const scoreSub = el("scoreSub");
+    const resultMeta = el("resultMeta");
+    const review = el("review");
+    const retryBtn = el("retryBtn");
+    const changeModeBtn = el("changeModeBtn");
+    const changeLevelBtn = el("changeLevelBtn");
 
     const diffLabel = {
       easy: "Easy (Very Easy)",
@@ -208,18 +365,298 @@
       after_quiz: "📝 After Quiz — editable until Submit, all answers at the end"
     };
 
-    startBtn.addEventListener("click", function () {
-      confirmText.innerHTML =
-        "Difficulty: <strong>" + diffLabel[difficulty] + "</strong><br>" +
-        "Answer mode: <strong>" + modeLabel[answerMode] + "</strong>";
-      setupCard.classList.add("hidden");
-      confirmCard.classList.remove("hidden");
+    function esc(s) {
+      const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(s).replace(/[&<>"']/g, function (c) { return map[c]; });
+    }
+    function cap(s) { return String(s).charAt(0).toUpperCase() + String(s).slice(1); }
+    function scopeLabel(s) { return s === "india" ? "🇮🇳 India" : "🌍 International"; }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function letterFor(q, text) {
+      const i = session.optionOrder[q.id].indexOf(text);
+      return i < 0 ? "—" : String.fromCharCode(65 + i);
+    }
+    function showOnly(card) {
+      [setupCard, quizCard, resultCard].forEach(function (c) {
+        c.classList.toggle("hidden", c !== card);
+      });
+      window.scrollTo(0, 0);
+    }
+    function markSelected(box, value) {
+      box.querySelectorAll(".choice").forEach(function (btn) {
+        const on = btn.dataset.value === value;
+        btn.classList.toggle("selected", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function refresh() {
+      markSelected(diffBox, difficulty);
+      markSelected(modeBox, answerMode);
+      startBtn.disabled = false;
+      hint.textContent = "Default: Easy + Instant · tap any card · mobile-friendly ✅";
+    }
+
+    async function startQuiz() {
+      startBtn.disabled = true;
+      hint.textContent = "Loading questions…";
+      try {
+        const res = await fetch("questions/" + difficulty + ".json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error("No questions in file");
+
+        const qs = shuffle(data);
+        const optionOrder = {};
+        qs.forEach(function (q) { optionOrder[q.id] = shuffle(q.options); });
+
+        session = {
+          difficulty: difficulty,
+          answerMode: answerMode,
+          questions: qs,
+          optionOrder: optionOrder,
+          currentIndex: 0,
+          selected: {},
+          locked: [],
+          revealed: [],
+          submitted: false,
+          pendingSubmit: false
+        };
+        showOnly(quizCard);
+        renderQuestion(true);
+      } catch (err) {
+        showOnly(setupCard);
+        startBtn.disabled = false;
+        hint.textContent = "Could not load questions: " + err.message +
+          " (check questions/" + difficulty + ".json)";
+      }
+    }
+
+    function renderQuestion(scrollTop) {
+      const q = session.questions[session.currentIndex];
+      const total = session.questions.length;
+      const isInstant = session.answerMode === "instant";
+      const revealed = session.revealed.indexOf(q.id) !== -1;
+      const locked = session.locked.indexOf(q.id) !== -1;
+      const selected = session.selected[q.id] || null;
+      const isLast = session.currentIndex === total - 1;
+
+      quizMeta.innerHTML = "Q" + (session.currentIndex + 1) + " / " + total +
+        " · <strong>" + esc(diffLabel[session.difficulty]) + "</strong> · ✅ Step 8 · Preview";
+      modeBadge.textContent = isInstant ? "⚡ Instant" : "📝 After Quiz";
+      progressBar.style.width = ((session.currentIndex + 1) / total * 100) + "%";
+
+      const india = session.questions.filter(function (x) { return x.scope === "india"; }).length;
+      const intl = session.questions.filter(function (x) { return x.scope === "international"; }).length;
+      mixLine.textContent = "This preview: " + india + " 🇮🇳 + " + intl +
+        " 🌍 · Final target: 10 questions = 7 🇮🇳 + 3 🌍";
+
+      qText.textContent = q.question;
+      scopeBadge.innerHTML = scopeLabel(q.scope) + " · " + esc(q.category) + " · " + cap(q.difficulty);
+
+      optionsBox.innerHTML = "";
+      session.optionOrder[q.id].forEach(function (text, i) {
+        const letter = String.fromCharCode(65 + i);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.disabled = locked;
+        if (selected === text) btn.classList.add("selected");
+        if (revealed) {
+          if (text === q.correctAnswer) btn.classList.add("correct");
+          else if (selected === text) btn.classList.add("wrong");
+        }
+        btn.innerHTML = '<span class="letter">' + letter + "</span><span>" + esc(text) + "</span>";
+        btn.addEventListener("click", function () { choose(q, text); });
+        optionsBox.appendChild(btn);
+      });
+
+      if (revealed) renderFeedback(q, selected);
+      else feedback.classList.add("hidden");
+
+      warn.classList.add("hidden");
+
+      prevBtn.disabled = session.currentIndex === 0;
+
+      if (isInstant) {
+        submitBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = isLast ? "See Result →" : "Next →";
+        nextBtn.disabled = !revealed;
+        quizHint.textContent = revealed
+          ? "🔒 Answer locked. Previous lets you re-read only."
+          : "Tap one option — full explanation appears immediately.";
+      } else {
+        nextBtn.classList.toggle("hidden", isLast);
+        submitBtn.classList.toggle("hidden", !isLast);
+        nextBtn.textContent = "Next →";
+        nextBtn.disabled = false;
+        submitBtn.textContent = "Submit Quiz";
+        quizHint.textContent = "No feedback yet · you can change any answer until Submit.";
+      }
+
+      if (scrollTop) window.scrollTo(0, 0);
+    }
+
+    function renderFeedback(q, selected) {
+      const correct = selected === q.correctAnswer;
+      const letter = letterFor(q, q.correctAnswer);
+      feedback.className = "feedback " + (correct ? "ok" : "no");
+      feedback.innerHTML =
+        '<div class="big">' + (correct ? "✅ Correct" : "❌ Not quite") + "</div>" +
+        '<div class="line">🟩 Correct answer: <strong>' + letter + ". " + esc(q.correctAnswer) + "</strong></div>" +
+        '<div class="line">💡 ' + esc(q.explanation) + "</div>" +
+        '<div class="line">🏷️ ' + scopeLabel(q.scope) + " · " + esc(q.category) + " · " +
+          cap(q.difficulty) + " · " + esc(q.source || "Standard GK") + "</div>" +
+        '<div class="line">🔒 Answer locked · running score hidden until Result</div>';
+      feedback.classList.remove("hidden");
+    }
+
+    function choose(q, text) {
+      if (session.submitted) return;
+      if (session.locked.indexOf(q.id) !== -1) return;
+      session.selected[q.id] = text;
+      if (session.answerMode === "instant") {
+        session.locked.push(q.id);
+        session.revealed.push(q.id);
+      }
+      session.pendingSubmit = false;
+      renderQuestion(false);
+    }
+
+    function unansweredCount() {
+      return session.questions.filter(function (q) { return !session.selected[q.id]; }).length;
+    }
+
+    function renderWarn(n) {
+      warn.className = "warn";
+      warn.innerHTML =
+        "⚠️ " + n + " question" + (n === 1 ? "" : "s") + " not answered. Submit anyway?" +
+        '<div class="row">' +
+          '<button type="button" id="forceSubmit" class="ghost">Submit anyway</button>' +
+          '<button type="button" id="keepAnswering" class="ghost">Keep answering</button>' +
+        "</div>";
+      warn.classList.remove("hidden");
+      el("forceSubmit").addEventListener("click", finishQuiz);
+      el("keepAnswering").addEventListener("click", function () {
+        session.pendingSubmit = false;
+        warn.classList.add("hidden");
+      });
+      warn.scrollIntoView({ block: "nearest" });
+    }
+
+    function finishQuiz() {
+      session.submitted = true;
+      session.pendingSubmit = false;
+      showResult();
+    }
+
+    function showResult() {
+      showOnly(resultCard);
+      const total = session.questions.length;
+      let score = 0;
+      session.questions.forEach(function (q) {
+        if (session.selected[q.id] === q.correctAnswer) score++;
+      });
+      const pct = Math.round(score / total * 100);
+      const india = session.questions.filter(function (x) { return x.scope === "india"; }).length;
+      const intl = session.questions.filter(function (x) { return x.scope === "international"; }).length;
+
+      scoreEl.textContent = score + " / " + total + " · " + pct + "%";
+      scoreSub.textContent = "✅ Step 8 OK · Preview · " + total +
+        " questions (banks grow to 100 / level later)";
+      resultMeta.innerHTML =
+        "Mode: <strong>" + esc(modeLabel[session.answerMode]) + "</strong><br>" +
+        "Difficulty: <strong>" + esc(diffLabel[session.difficulty]) + "</strong><br>" +
+        "Asked: " + india + " 🇮🇳 + " + intl + " 🌍 · Final target 7 🇮🇳 + 3 🌍";
+
+      review.innerHTML = session.questions.map(function (q, i) {
+        const sel = session.selected[q.id] || null;
+        const correct = sel === q.correctAnswer;
+        const yourLetter = sel ? letterFor(q, sel) : "—";
+        const correctLetter = letterFor(q, q.correctAnswer);
+        return '<div class="reviewItem ' + (correct ? "ok" : "no") + '">' +
+          '<div class="q">Q' + (i + 1) + ". " + (correct ? "✅" : "❌") + " " + esc(q.question) + "</div>" +
+          '<div class="line">Your answer: <strong>' +
+            (sel ? yourLetter + ". " + esc(sel) : "Not answered") + "</strong></div>" +
+          '<div class="line">🟩 Correct: <strong>' + correctLetter + ". " + esc(q.correctAnswer) + "</strong></div>" +
+          '<div class="exp">💡 ' + esc(q.explanation) + "</div>" +
+          '<div class="line">🏷️ ' + scopeLabel(q.scope) + " · " + esc(q.category) + " · " +
+            cap(q.difficulty) + " · " + esc(q.source || "Standard GK") +
+            (q.lastUpdated ? " · 🕒 reviewed " + esc(q.lastUpdated) : "") + "</div>" +
+        "</div>";
+      }).join("");
+    }
+
+    function showSetup(focus) {
+      session = null;
+      showOnly(setupCard);
+      refresh();
+      if (focus === "mode") {
+        hint.textContent = "Tap a new Answer Mode, then Start Quiz →";
+        modeBox.scrollIntoView({ block: "center" });
+      } else {
+        hint.textContent = "Tap a new Difficulty, then Start Quiz →";
+        diffBox.scrollIntoView({ block: "center" });
+      }
+    }
+
+    diffBox.addEventListener("click", function (e) {
+      const btn = e.target.closest(".choice");
+      if (!btn) return;
+      difficulty = btn.dataset.value;
+      refresh();
+    });
+    modeBox.addEventListener("click", function (e) {
+      const btn = e.target.closest(".choice");
+      if (!btn) return;
+      answerMode = btn.dataset.value;
+      refresh();
+    });
+    startBtn.addEventListener("click", startQuiz);
+
+    nextBtn.addEventListener("click", function () {
+      const q = session.questions[session.currentIndex];
+      if (session.answerMode === "instant" && session.revealed.indexOf(q.id) === -1) return;
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        session.pendingSubmit = false;
+        renderQuestion(true);
+      } else {
+        finishQuiz();
+      }
+    });
+    prevBtn.addEventListener("click", function () {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        session.pendingSubmit = false;
+        renderQuestion(true);
+      }
+    });
+    submitBtn.addEventListener("click", function () {
+      const n = unansweredCount();
+      if (n > 0) {
+        session.pendingSubmit = true;
+        renderWarn(n);
+        return;
+      }
+      finishQuiz();
     });
 
-    backBtn.addEventListener("click", function () {
-      confirmCard.classList.add("hidden");
-      setupCard.classList.remove("hidden");
+    retryBtn.addEventListener("click", function () {
+      difficulty = session.difficulty;
+      answerMode = session.answerMode;
+      refresh();
+      startQuiz();
     });
+    changeModeBtn.addEventListener("click", function () { showSetup("mode"); });
+    changeLevelBtn.addEventListener("click", function () { showSetup("difficulty"); });
 
     refresh();
   </script>
