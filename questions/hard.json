@@ -1,0 +1,63 @@
+[
+  {
+    "id": "pol_h_001",
+    "category": "Polity & Governance",
+    "scope": "india",
+    "difficulty": "hard",
+    "question": "Who was the first Indian Governor-General of independent India?",
+    "options": ["Lord Mountbatten", "C. Rajagopalachari", "Jawaharlal Nehru", "Sardar Patel"],
+    "correctAnswer": "C. Rajagopalachari",
+    "explanation": "Mountbatten was the first Governor-General, but Rajagopalachari was the first Indian to hold the post and the last Governor-General before the Republic (1948-1950).",
+    "source": "Standard Indian history",
+    "verified": true
+  },
+  {
+    "id": "his_h_002",
+    "category": "History & Freedom Struggle",
+    "scope": "india",
+    "difficulty": "hard",
+    "question": "Who was the first President of the Indian National Congress?",
+    "options": ["A. O. Hume", "W. C. Bonnerjee", "Dadabhai Naoroji", "Gopal Krishna Gokhale"],
+    "correctAnswer": "W. C. Bonnerjee",
+    "explanation": "A. O. Hume founded the Congress, but Womesh Chandra Bonnerjee presided over the first session in Bombay, 1885. Naoroji came later.",
+    "source": "INC official history",
+    "verified": true
+  },
+  {
+    "id": "pol_h_003",
+    "category": "Polity & Governance",
+    "scope": "india",
+    "difficulty": "hard",
+    "question": "Which Article deals with the Right to Constitutional Remedies?",
+    "options": ["Article 19", "Article 21", "Article 32", "Article 44"],
+    "correctAnswer": "Article 32",
+    "explanation": "Dr. Ambedkar described Article 32 as the heart and soul of the Constitution; Article 21 covers life and liberty, and Article 44 is the UCC directive.",
+    "source": "Constitution of India",
+    "verified": true
+  },
+  {
+    "id": "cur_h_004",
+    "category": "Current Affairs",
+    "scope": "india",
+    "difficulty": "hard",
+    "question": "As of 2024, which Indian city hosts the headquarters of the International Solar Alliance?",
+    "options": ["New Delhi", "Gurugram", "Bengaluru", "Hyderabad"],
+    "correctAnswer": "Gurugram",
+    "explanation": "The ISA Secretariat is at Gwal Pahari, Gurugram (Haryana), not New Delhi; launched by India and France in 2015.",
+    "source": "International Solar Alliance official site",
+    "verified": true,
+    "lastUpdated": "2024-06"
+  },
+  {
+    "id": "int_h_005",
+    "category": "International",
+    "scope": "international",
+    "difficulty": "hard",
+    "question": "Who was the first Secretary-General of the United Nations?",
+    "options": ["Dag Hammarskjöld", "Trygve Lie", "U Thant", "Kurt Waldheim"],
+    "correctAnswer": "Trygve Lie",
+    "explanation": "Trygve Lie of Norway served 1946-1952; Hammarskjöld was the second (1953-1961).",
+    "source": "UN official history",
+    "verified": true
+  }
+]
