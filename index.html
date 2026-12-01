@@ -15,10 +15,7 @@
       color: #1f2430;
       line-height: 1.5;
     }
-    button {
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
+    button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
     header { text-align: center; margin-bottom: 20px; }
     .logo { font-size: 28px; font-weight: 800; }
@@ -162,12 +159,7 @@
     .opt.correct { border-color: #15803d; background: #ecfdf3; }
     .opt.wrong { border-color: #b91c1c; background: #fef2f2; }
     .opt:disabled { cursor: default; opacity: 1; }
-    .feedback {
-      margin-top: 14px;
-      border-radius: 12px;
-      padding: 14px;
-      border: 1px solid;
-    }
+    .feedback { margin-top: 14px; border-radius: 12px; padding: 14px; border: 1px solid; }
     .feedback.ok { background: #ecfdf3; border-color: #a7f3d0; }
     .feedback.no { background: #fef2f2; border-color: #fecaca; }
     .feedback .big { font-weight: 800; margin-bottom: 4px; }
@@ -186,17 +178,11 @@
     .nav button { margin-top: 0; }
     .nav .start { width: auto; flex: 1; }
     .nav .ghost { flex: 0 0 auto; min-width: 104px; }
-
     .score { font-size: 34px; font-weight: 800; margin: 6px 0 2px; }
     .scoreSub { color: #5b6478; font-size: 14px; margin: 0 0 10px; }
     .resultMeta { font-size: 14px; color: #454d61; }
     .review { margin-top: 16px; display: grid; gap: 12px; }
-    .reviewItem {
-      border: 1px solid #e4e7f0;
-      border-radius: 12px;
-      padding: 14px;
-      background: #fafbff;
-    }
+    .reviewItem { border: 1px solid #e4e7f0; border-radius: 12px; padding: 14px; background: #fafbff; }
     .reviewItem.ok { border-left: 5px solid #15803d; }
     .reviewItem.no { border-left: 5px solid #b91c1c; }
     .reviewItem .q { font-weight: 700; margin-bottom: 6px; }
@@ -211,17 +197,13 @@
     .actions .start, .actions .ghost { margin-top: 0; width: 100%; }
 
     @media (max-width: 520px) {
-      .wrap {
-        padding: 16px 12px 32px;
-        padding-bottom: max(32px, env(safe-area-inset-bottom));
-      }
+      .wrap { padding: 16px 12px 32px; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
       .logo { font-size: 24px; }
       .card { padding: 16px; border-radius: 14px; }
       h1 { font-size: 20px; }
       #qText { font-size: 19px; }
       .grid { grid-template-columns: 1fr; }
-      .choice { min-height: 56px; }
-      .opt { min-height: 56px; }
+      .choice, .opt { min-height: 56px; }
       .start { padding: 15px; }
       .actions { grid-template-columns: 1fr; }
       .badge { font-size: 11px; }
@@ -239,7 +221,7 @@
   <main class="wrap">
     <header>
       <div class="logo">🧠 Quiz-Hub</div>
-      <p class="tag">India-focused · mobile-friendly ✅ · target: 10 questions = 7 🇮🇳 + 3 🌍</p>
+      <p class="tag">India-focused · mobile-friendly ✅ · 10 questions = 7 🇮🇳 + 3 🌍</p>
     </header>
 
     <section class="card" id="setupCard">
@@ -248,33 +230,23 @@
       <h2>1. Difficulty</h2>
       <div class="grid" id="difficulty">
         <button type="button" class="choice" data-value="easy" aria-pressed="false">
-          <span class="emoji">😄</span>
-          <strong>Very Easy</strong>
-          <small>Easy · direct recall</small>
+          <span class="emoji">😄</span><strong>Very Easy</strong><small>Easy · direct recall</small>
         </button>
         <button type="button" class="choice" data-value="medium" aria-pressed="false">
-          <span class="emoji">🙂</span>
-          <strong>Easy+</strong>
-          <small>Medium · one small step</small>
+          <span class="emoji">🙂</span><strong>Easy+</strong><small>Medium · one small step</small>
         </button>
         <button type="button" class="choice" data-value="hard" aria-pressed="false">
-          <span class="emoji">🔥</span>
-          <strong>Hard</strong>
-          <small>Genuinely hard · close options</small>
+          <span class="emoji">🔥</span><strong>Hard</strong><small>Genuinely hard · close options</small>
         </button>
       </div>
 
       <h2>2. Answer Mode</h2>
       <div class="grid" id="answerMode">
         <button type="button" class="choice" data-value="instant" aria-pressed="false">
-          <span class="emoji">⚡</span>
-          <strong>Instant</strong>
-          <small>Full explanation immediately · answer locks</small>
+          <span class="emoji">⚡</span><strong>Instant</strong><small>Full explanation immediately · answer locks</small>
         </button>
         <button type="button" class="choice" data-value="after_quiz" aria-pressed="false">
-          <span class="emoji">📝</span>
-          <strong>After Quiz</strong>
-          <small>All answers together at the end</small>
+          <span class="emoji">📝</span><strong>After Quiz</strong><small>All answers together at the end</small>
         </button>
       </div>
 
@@ -327,33 +299,14 @@
     let session = null;
 
     const el = function (id) { return document.getElementById(id); };
-    const setupCard = el("setupCard");
-    const quizCard = el("quizCard");
-    const resultCard = el("resultCard");
-    const diffBox = el("difficulty");
-    const modeBox = el("answerMode");
-    const startBtn = el("startBtn");
-    const hint = el("hint");
-    const quizMeta = el("quizMeta");
-    const modeBadge = el("modeBadge");
-    const progressBar = el("progressBar");
-    const mixLine = el("mixLine");
-    const qText = el("qText");
-    const scopeBadge = el("scopeBadge");
-    const optionsBox = el("options");
-    const feedback = el("feedback");
-    const warn = el("warn");
-    const prevBtn = el("prevBtn");
-    const nextBtn = el("nextBtn");
-    const submitBtn = el("submitBtn");
-    const quizHint = el("quizHint");
-    const scoreEl = el("scoreEl");
-    const scoreSub = el("scoreSub");
-    const resultMeta = el("resultMeta");
-    const review = el("review");
-    const retryBtn = el("retryBtn");
-    const changeModeBtn = el("changeModeBtn");
-    const changeLevelBtn = el("changeLevelBtn");
+    const setupCard = el("setupCard"), quizCard = el("quizCard"), resultCard = el("resultCard");
+    const diffBox = el("difficulty"), modeBox = el("answerMode"), startBtn = el("startBtn"), hint = el("hint");
+    const quizMeta = el("quizMeta"), modeBadge = el("modeBadge"), progressBar = el("progressBar");
+    const mixLine = el("mixLine"), qText = el("qText"), scopeBadge = el("scopeBadge");
+    const optionsBox = el("options"), feedback = el("feedback"), warn = el("warn");
+    const prevBtn = el("prevBtn"), nextBtn = el("nextBtn"), submitBtn = el("submitBtn"), quizHint = el("quizHint");
+    const scoreEl = el("scoreEl"), scoreSub = el("scoreSub"), resultMeta = el("resultMeta"), review = el("review");
+    const retryBtn = el("retryBtn"), changeModeBtn = el("changeModeBtn"), changeLevelBtn = el("changeLevelBtn");
 
     const diffLabel = {
       easy: "Easy (Very Easy)",
@@ -412,7 +365,12 @@
         const data = await res.json();
         if (!Array.isArray(data) || data.length === 0) throw new Error("No questions in file");
 
-        const qs = shuffle(data);
+        const indiaPool = shuffle(data.filter(function (q) { return q.scope === "india"; }));
+        const intlPool = shuffle(data.filter(function (q) { return q.scope === "international"; }));
+        const picked = indiaPool.slice(0, 7).concat(intlPool.slice(0, 3));
+        if (picked.length < 10) throw new Error("Need 7 India + 3 International questions");
+        const qs = shuffle(picked);
+
         const optionOrder = {};
         qs.forEach(function (q) { optionOrder[q.id] = shuffle(q.options); });
 
@@ -448,14 +406,13 @@
       const isLast = session.currentIndex === total - 1;
 
       quizMeta.innerHTML = "Q" + (session.currentIndex + 1) + " / " + total +
-        " · <strong>" + esc(diffLabel[session.difficulty]) + "</strong> · ✅ Step 8 · Preview";
+        " · <strong>" + esc(diffLabel[session.difficulty]) + "</strong> · Quiz · " + total;
       modeBadge.textContent = isInstant ? "⚡ Instant" : "📝 After Quiz";
       progressBar.style.width = ((session.currentIndex + 1) / total * 100) + "%";
 
       const india = session.questions.filter(function (x) { return x.scope === "india"; }).length;
       const intl = session.questions.filter(function (x) { return x.scope === "international"; }).length;
-      mixLine.textContent = "This preview: " + india + " 🇮🇳 + " + intl +
-        " 🌍 · Final target: 10 questions = 7 🇮🇳 + 3 🌍";
+      mixLine.textContent = india + " 🇮🇳 + " + intl + " 🌍 · Quiz rule: 7 🇮🇳 + 3 🌍";
 
       qText.textContent = q.question;
       scopeBadge.innerHTML = scopeLabel(q.scope) + " · " + esc(q.category) + " · " + cap(q.difficulty);
@@ -481,7 +438,6 @@
       else feedback.classList.add("hidden");
 
       warn.classList.add("hidden");
-
       prevBtn.disabled = session.currentIndex === 0;
 
       if (isInstant) {
@@ -500,7 +456,6 @@
         submitBtn.textContent = "Submit Quiz";
         quizHint.textContent = "No feedback yet · you can change any answer until Submit.";
       }
-
       if (scrollTop) window.scrollTo(0, 0);
     }
 
@@ -533,7 +488,6 @@
     function unansweredCount() {
       return session.questions.filter(function (q) { return !session.selected[q.id]; }).length;
     }
-
     function renderWarn(n) {
       warn.className = "warn";
       warn.innerHTML =
@@ -550,7 +504,6 @@
       });
       warn.scrollIntoView({ block: "nearest" });
     }
-
     function finishQuiz() {
       session.submitted = true;
       session.pendingSubmit = false;
@@ -569,12 +522,11 @@
       const intl = session.questions.filter(function (x) { return x.scope === "international"; }).length;
 
       scoreEl.textContent = score + " / " + total + " · " + pct + "%";
-      scoreSub.textContent = "✅ Step 8 OK · Preview · " + total +
-        " questions (banks grow to 100 / level later)";
+      scoreSub.textContent = "Quiz · " + total + " questions · 7 🇮🇳 + 3 🌍";
       resultMeta.innerHTML =
         "Mode: <strong>" + esc(modeLabel[session.answerMode]) + "</strong><br>" +
         "Difficulty: <strong>" + esc(diffLabel[session.difficulty]) + "</strong><br>" +
-        "Asked: " + india + " 🇮🇳 + " + intl + " 🌍 · Final target 7 🇮🇳 + 3 🌍";
+        "Asked: " + india + " 🇮🇳 + " + intl + " 🌍 · Quiz rule 7 🇮🇳 + 3 🌍";
 
       review.innerHTML = session.questions.map(function (q, i) {
         const sel = session.selected[q.id] || null;
