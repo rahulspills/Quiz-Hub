@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Quiz-Hub · Liquid Glass</title>
+  <title>Quiz-Hub</title>
   <style>
     :root {
       --bg1: #eef2ff;
@@ -103,7 +103,6 @@
       box-shadow: 0 12px 28px rgba(99,102,241,.38), inset 0 1px 0 rgba(255,255,255,.5);
     }
     .brand strong { display: block; font-size: 20px; letter-spacing: -.02em; }
-    .brand small { display: block; color: var(--muted); font-size: 12px; }
     .tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .iconBtn {
       width: 44px; height: 44px; border-radius: 15px; border: 1px solid var(--glassBorder);
@@ -152,30 +151,25 @@
     }
     h1 { margin: 0 0 18px; font-size: 24px; letter-spacing: -.025em; }
 
-    .sectionHead {
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-      margin: 20px 0 12px; padding: 13px 14px; border-radius: 20px;
-      background: linear-gradient(135deg, var(--glassA), var(--glassB));
-      border: 1px solid var(--glassBorder);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.60), 0 14px 34px rgba(99,102,241,.10);
-      backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+    .sectionLabel {
+      display: flex; align-items: center; gap: 12px;
+      margin: 22px 2px 12px;
     }
-    .sectionIcon {
-      width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center;
-      font-size: 21px; border-radius: 15px; color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent3));
-      box-shadow: 0 10px 22px rgba(99,102,241,.28), inset 0 1px 0 rgba(255,255,255,.45);
+    .sectionNum {
+      width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center;
+      border-radius: 50%; font-weight: 900; font-size: 17px; color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 22px rgba(99,102,241,.30), inset 0 1px 0 rgba(255,255,255,.45);
     }
-    .sectionCopy { flex: 1 1 190px; }
+    .sectionText { flex: 1 1 auto; }
     .sectionTitle {
-      margin: 0; font-size: 18px; font-weight: 900; color: var(--text);
+      margin: 0; font-size: 20px; font-weight: 900; color: var(--text);
       letter-spacing: -.02em; text-transform: none;
     }
     .sectionSub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    .sectionChip {
-      margin-left: auto; font-size: 12px; font-weight: 800; color: var(--accent);
-      background: var(--track); border: 1px solid var(--glassLine);
-      padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+    .sectionRule {
+      flex: 0 0 72px; height: 3px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3), transparent);
     }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
@@ -346,7 +340,33 @@
     .actions { display: grid; gap: 10px; margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
     .actions .primary, .actions .ghost { margin-top: 0; width: 100%; }
 
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+    .modal {
+      position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px;
+      background: rgba(15,23,42,.38);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      animation: fade .2s ease both;
+    }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .modalCard {
+      position: relative; width: min(560px, 100%); max-height: min(80vh, 640px); overflow: auto;
+      padding: 24px; border-radius: 24px;
+      background: linear-gradient(135deg, var(--glassA), var(--glassB), var(--glassA));
+      border: 1px solid var(--glassBorder);
+      box-shadow: var(--shadow), 0 0 0 1px var(--glassLine);
+      backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+      animation: pop .25s ease both;
+    }
+    .modalClose {
+      position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+      border-radius: 13px; border: 1px solid var(--glassLine);
+      background: linear-gradient(135deg, var(--glassA), var(--glassB));
+      color: var(--text); cursor: pointer; font-size: 22px; line-height: 1;
+    }
+    .modalTitle { margin: 0 44px 12px 0; font-size: 20px; font-weight: 900; }
+    .modalText { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: var(--text); }
+    .modalText:last-of-type { margin-bottom: 0; }
+    .modalActions { margin-top: 18px; }
+    .modalActions .primary { margin-top: 0; }
 
     .emojiRain { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
     .fallEmoji {
@@ -378,16 +398,15 @@
         padding-bottom: max(32px, env(safe-area-inset-bottom));
       }
       .topbar { align-items: flex-start; }
-      .brand small { font-size: 11px; }
       .mark { width: 44px; height: 44px; border-radius: 15px; }
       .iconBtn { width: 42px; height: 42px; border-radius: 14px; }
       .card { padding: 17px; border-radius: 20px; }
       h1 { font-size: 21px; }
       .grid, .grid.two { grid-template-columns: 1fr; }
-      .sectionHead { padding: 12px; gap: 10px; }
-      .sectionIcon { width: 38px; height: 38px; flex-basis: 38px; border-radius: 13px; font-size: 19px; }
-      .sectionTitle { font-size: 17px; }
-      .sectionChip { margin-left: 0; }
+      .sectionLabel { margin: 20px 1px 11px; gap: 10px; }
+      .sectionNum { width: 36px; height: 36px; flex-basis: 36px; font-size: 16px; }
+      .sectionTitle { font-size: 19px; }
+      .sectionRule { display: none; }
       .choice { min-height: 68px; padding: 14px; }
       #qText { font-size: 19px; }
       .questionBox { padding: 15px; }
@@ -398,6 +417,8 @@
       .resultHero { gap: 14px; }
       .ring { width: 84px; height: 84px; }
       .review { max-height: none; overflow: visible; }
+      .modalCard { padding: 18px; border-radius: 20px; }
+      .modalText { font-size: 14.5px; }
       .toast { bottom: max(18px, env(safe-area-inset-bottom)); max-width: calc(100% - 24px); text-align: center; }
     }
     @media (max-width: 360px) {
@@ -419,13 +440,11 @@
     <header class="topbar">
       <div class="brand">
         <span class="mark">🧠</span>
-        <div>
-          <strong>Quiz-Hub</strong>
-          <small>💧 Liquid Glass · 7 🇮🇳 + 3 🌍</small>
-        </div>
+        <strong>Quiz-Hub</strong>
       </div>
       <div class="tools">
         <button id="themeBtn" class="iconBtn" type="button" title="Toggle theme">🌙</button>
+        <button id="infoBtn" class="iconBtn" type="button" title="About this quiz" aria-label="About this quiz">ⓘ</button>
         <button id="soundBtn" class="iconBtn" type="button" title="Toggle sound">🔊</button>
         <button id="homeBtn" class="iconBtn" type="button" title="Home">🏠</button>
       </div>
@@ -433,19 +452,18 @@
 
     <section class="card" id="setupCard">
       <div class="hero">
-        <span class="kicker">💧 Liquid Glass · 100 questions</span>
-        <span class="pill">Mobile-ready ✅</span>
+        <span class="kicker">✨ 100 questions · random every time</span>
       </div>
 
       <h1>Choose your quiz</h1>
 
-      <div class="sectionHead">
-        <span class="sectionIcon">🎚️</span>
-        <div class="sectionCopy">
-          <div class="sectionTitle">1. Difficulty</div>
+      <div class="sectionLabel">
+        <span class="sectionNum">1</span>
+        <div class="sectionText">
+          <div class="sectionTitle">Difficulty</div>
           <div class="sectionSub">Choose how tough this round feels</div>
         </div>
-        <span class="sectionChip">😄 → 🔥</span>
+        <span class="sectionRule"></span>
       </div>
 
       <div class="grid" id="difficulty">
@@ -460,13 +478,13 @@
         </button>
       </div>
 
-      <div class="sectionHead">
-        <span class="sectionIcon">🎛️</span>
-        <div class="sectionCopy">
-          <div class="sectionTitle">2. Answer Mode</div>
+      <div class="sectionLabel">
+        <span class="sectionNum">2</span>
+        <div class="sectionText">
+          <div class="sectionTitle">Answer Mode</div>
           <div class="sectionSub">Decide when you want to see answers</div>
         </div>
-        <span class="sectionChip">⚡ / 📝</span>
+        <span class="sectionRule"></span>
       </div>
 
       <div class="grid two" id="answerMode">
@@ -527,9 +545,22 @@
         <button id="resultHomeBtn" class="ghost" type="button">🏠 Home</button>
       </div>
     </section>
-
-    <footer>Browser-only · GitHub → Vercel · liquid glass + emoji rain</footer>
   </main>
+
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle" aria-hidden="true">
+    <div class="modalCard">
+      <button id="infoClose" class="modalClose" type="button" aria-label="Close">×</button>
+      <div id="infoTitle" class="modalTitle">ⓘ About this quiz</div>
+
+      <p class="modalText">Hi everyone! I'm Rahul, and I created this quiz just for fun because my friends were feeling bored after our cricket match. I thought it would be a great way to spend some time together, have fun, and enjoy a little friendly competition.</p>
+
+      <p class="modalText">This is just a simple, normal quiz with random questions to test your knowledge, challenge your friends, and make everyone laugh. There is no pressure and no serious competition — the main goal is to have fun and enjoy the moment!</p>
+
+      <div class="modalActions">
+        <button id="infoGotIt" class="primary" type="button">Got it 😊</button>
+      </div>
+    </div>
+  </div>
 
   <div id="emojiRain" class="emojiRain" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status"></div>
@@ -545,7 +576,8 @@
     const setupCard = el("setupCard"), quizCard = el("quizCard"), resultCard = el("resultCard");
     const diffBox = el("difficulty"), modeBox = el("answerMode");
     const startBtn = el("startBtn"), hint = el("hint");
-    const themeBtn = el("themeBtn"), soundBtn = el("soundBtn"), homeBtn = el("homeBtn"), resultHomeBtn = el("resultHomeBtn");
+    const themeBtn = el("themeBtn"), infoBtn = el("infoBtn"), soundBtn = el("soundBtn"), homeBtn = el("homeBtn"), resultHomeBtn = el("resultHomeBtn");
+    const infoModal = el("infoModal"), infoClose = el("infoClose"), infoGotIt = el("infoGotIt");
     const quizMeta = el("quizMeta"), modeBadge = el("modeBadge"), progressBar = el("progressBar");
     const mixLine = el("mixLine"), qText = el("qText"), scopeBadge = el("scopeBadge");
     const optionsBox = el("options"), feedback = el("feedback"), warn = el("warn");
@@ -587,7 +619,7 @@
       if (!emojiLayer || prefersReducedMotion()) return;
       const sets = {
         love: ["❤️","💖","💕","💗","💘","🥰","😍","💞","✨"],
-        sad: ["😢","😞","😭","💔","🥺","💧","☁️","😔","🌧️"],
+        sad: ["😢","😞","😭","💔","🥺","☁️","😔","🌧️","🌫️"],
         spark: ["✨","💫","⭐"]
       };
       const list = sets[kind] || sets.spark;
@@ -699,6 +731,22 @@
       toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1600);
     }
 
+    function openInfo() {
+      if (!infoModal.classList.contains("hidden")) return;
+      play("tap");
+      infoModal.classList.remove("hidden");
+      infoModal.setAttribute("aria-hidden", "false");
+      infoClose.focus();
+    }
+
+    function closeInfo() {
+      if (infoModal.classList.contains("hidden")) return;
+      play("tap");
+      infoModal.classList.add("hidden");
+      infoModal.setAttribute("aria-hidden", "true");
+      infoBtn.focus();
+    }
+
     function esc(s) {
       const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
       return String(s).replace(/[&<>"']/g, function (c) { return map[c]; });
@@ -734,7 +782,7 @@
       markSelected(diffBox, difficulty);
       markSelected(modeBox, answerMode);
       startBtn.disabled = false;
-      hint.textContent = "Default: Easy + Instant · 💧 liquid · " +
+      hint.textContent = "Default: Easy + Instant · " +
         (soundOn ? "🔊 sound on" : "🔇 muted") + " · 🌙 theme";
     }
 
@@ -772,7 +820,7 @@
         };
         showOnly(quizCard);
         renderQuestion(true);
-        toast("💧 Liquid quiz ready · 7 🇮🇳 + 3 🌍");
+        toast("Quiz ready ✨");
       } catch (err) {
         showOnly(setupCard);
         startBtn.disabled = false;
@@ -791,13 +839,13 @@
       const isLast = session.currentIndex === total - 1;
 
       quizMeta.innerHTML = "Q" + (session.currentIndex + 1) + " / " + total +
-        " · <strong>" + esc(diffLabel[session.difficulty]) + "</strong> · 💧 Liquid";
+        " · <strong>" + esc(diffLabel[session.difficulty]) + "</strong> · Quiz";
       modeBadge.textContent = isInstant ? "⚡ Instant" : "📝 After Quiz";
       progressBar.style.width = ((session.currentIndex + 1) / total * 100) + "%";
 
       const india = session.questions.filter(function (x) { return x.scope === "india"; }).length;
       const intl = session.questions.filter(function (x) { return x.scope === "international"; }).length;
-      mixLine.textContent = india + " 🇮🇳 + " + intl + " 🌍 · picked from 100-question bank · 💧";
+      mixLine.textContent = india + " 🇮🇳 + " + intl + " 🌍 · picked from 100-question bank";
 
       qText.textContent = q.question;
       scopeBadge.innerHTML = scopeLabel(q.scope) + " · " + esc(q.category) + " · " + cap(q.difficulty);
@@ -986,7 +1034,17 @@
       save("qh-theme", theme);
       applyTheme();
       play("tap");
-      toast(theme === "dark" ? "💧 Dark glass 🌙" : "💧 Light glass ☀️");
+      toast(theme === "dark" ? "Dark mode 🌙" : "Light mode ☀️");
+    });
+
+    infoBtn.addEventListener("click", openInfo);
+    infoClose.addEventListener("click", closeInfo);
+    infoGotIt.addEventListener("click", closeInfo);
+    infoModal.addEventListener("click", function (e) {
+      if (e.target === infoModal) closeInfo();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeInfo();
     });
 
     soundBtn.addEventListener("click", function () {
