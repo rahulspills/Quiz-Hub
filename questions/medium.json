@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pol_m_001",
+    "category": "Polity & Governance",
+    "scope": "india",
+    "difficulty": "medium",
+    "question": "Who is called the Father of the Indian Constitution?",
+    "options": ["Jawaharlal Nehru", "Dr. B. R. Ambedkar", "Sardar Patel", "Mahatma Gandhi"],
+    "correctAnswer": "Dr. B. R. Ambedkar",
+    "explanation": "He chaired the Drafting Committee of the Constituent Assembly.",
+    "source": "Constituent Assembly records",
+    "verified": true
+  },
+  {
+    "id": "geo_m_002",
+    "category": "Geography",
+    "scope": "india",
+    "difficulty": "medium",
+    "question": "Which Indian state is known as the \"Land of Five Rivers\"?",
+    "options": ["Punjab", "Haryana", "Rajasthan", "Gujarat"],
+    "correctAnswer": "Punjab",
+    "explanation": "From panj (five) + ab (water/river), referring to the historic five rivers.",
+    "source": "Standard Indian geography",
+    "verified": true
+  },
+  {
+    "id": "his_m_003",
+    "category": "History & Freedom Struggle",
+    "scope": "india",
+    "difficulty": "medium",
+    "question": "Who is known as the \"Iron Man of India\"?",
+    "options": ["Bhagat Singh", "Sardar Vallabhbhai Patel", "Subhas Chandra Bose", "Jawaharlal Nehru"],
+    "correctAnswer": "Sardar Vallabhbhai Patel",
+    "explanation": "He earned the title for integrating the princely states after 1947.",
+    "source": "Standard Indian history",
+    "verified": true
+  },
+  {
+    "id": "sci_m_004",
+    "category": "Science & Technology",
+    "scope": "international",
+    "difficulty": "medium",
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Mars", "Jupiter", "Mercury"],
+    "correctAnswer": "Mars",
+    "explanation": "Iron-oxide dust on its surface gives Mars its reddish colour.",
+    "source": "NASA",
+    "verified": true
+  },
+  {
+    "id": "int_m_005",
+    "category": "International",
+    "scope": "international",
+    "difficulty": "medium",
+    "question": "Which country is home to the Great Barrier Reef?",
+    "options": ["New Zealand", "Australia", "Indonesia", "Brazil"],
+    "correctAnswer": "Australia",
+    "explanation": "It lies off the coast of Queensland, Australia, and is a UNESCO World Heritage Site.",
+    "source": "UNESCO / NOAA",
+    "verified": true
+  }
+]
